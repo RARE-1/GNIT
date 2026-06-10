@@ -1,0 +1,6 @@
+{
+  "name": "GNIT",
+  "description": "GNIT is a secure cross-platform real-time chat application featuring personal encrypted DMs, global chats, voice messages, media sharing, self-destructing secret texts, blocks, custom achievements, and designations.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

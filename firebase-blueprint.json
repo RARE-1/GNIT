@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with designations, achievements, and virtual credits",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The firebase auth unique user ID" },
+        "displayName": { "type": "string", "description": "User visible username" },
+        "avatar": { "type": "string", "description": "Emoji avatar representative string" },
+        "designation": { "type": "string", "description": "Current active user designation badge" },
+        "unlockedDesignations": { "type": "array", "description": "List of unlocked badges" },
+        "credits": { "type": "number", "description": "Virtual credits currency" },
+        "achievements": { "type": "array", "description": "List of unlocked achievements" },
+        "status": { "type": "string", "description": "Online presence state" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "avatar", "designation", "unlockedDesignations", "credits", "achievements", "createdAt", "updatedAt"]
+    },
+    "GlobalMessage": {
+      "title": "GlobalMessage",
+      "description": "Unencrypted public chat room messages",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "designation": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "designation", "message", "createdAt"]
+    },
+    "Connection": {
+      "title": "Connection",
+      "description": "DM connections and user blocks",
+      "type": "object",
+      "properties": {
+        "user1": { "type": "string", "description": "First user ID (smaller UID alphabetically)" },
+        "user2": { "type": "string", "description": "Second user ID (larger UID alphabetically)" },
+        "status": { "type": "string", "description": "Connection status: connected, pending_u1, pending_u2, none" },
+        "blocker": { "type": "string", "description": "UID of the blocker if any" },
+        "blockedUser": { "type": "string", "description": "UID of the blocked user if any" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["user1", "user2", "status", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Personal DM conversation room configuration",
+      "type": "object",
+      "properties": {
+        "participants": { "type": "array", "description": "The list of 2 user UIDs involved" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastMessage": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants", "createdAt"]
+    },
+    "DirectMessage": {
+      "title": "DirectMessage",
+      "description": "Personal encrypted, media or audio direct message",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "text": { "type": "string", "description": "Encrypted or ciphertext chat payload" },
+        "media": { "type": "string", "description": "Optional attached picture data URL" },
+        "audio": { "type": "string", "description": "Optional attached audio voice data URL" },
+        "isSelfDestruct": { "type": "boolean" },
+        "selfDestructDuration": { "type": "number" },
+        "selfDestructAt": { "type": "string", "format": "date-time" },
+        "readAt": { "type": "string", "format": "date-time" },
+        "destructed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "recipientId", "text", "isSelfDestruct", "destructed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection"
+    },
+    "global_messages/{messageId}": {
+      "schema": "GlobalMessage",
+      "description": "Public chat messages"
+    },
+    "connections/{connectionId}": {
+      "schema": "Connection",
+      "description": "Connection relationships & blocking states"
+    },
+    "chats/{chatId}": {
+      "schema": "ChatRoom",
+      "description": "Created DM channels"
+    },
+    "chats/{chatId}/messages/{messageId}": {
+      "schema": "DirectMessage",
+      "description": "Direct messages in a particular channel"
+    }
+  }
+}
